@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="660" viewBox="0 0 980 660">
+  <style>
+    .t { font-family: "DejaVu Sans", Arial, sans-serif; fill: #14181f; }
+    .h { font-size: 20px; font-weight: bold; }
+    .l { font-size: 15px; }
+    .s { font-size: 13px; fill: #4b5563; }
+    .box { fill: #ffffff; stroke: #2f3b4a; stroke-width: 2; rx: 10; }
+    .wire { stroke: #2563eb; stroke-width: 2.5; fill: none; }
+    .pwr { stroke: #dc2626; stroke-width: 3; fill: none; }
+    .gnd { stroke: #374151; stroke-width: 3; fill: none; }
+  </style>
+  <rect width="980" height="660" fill="#f6f7f9"/>
+  <text x="24" y="36" class="t h">Tesla Model 3 headlight on the bench — LIN via ESP32</text>
+  <text x="24" y="58" class="t s">ESP32 никогда не подключается к шине LIN напрямую — только через LIN-трансивер. Общая земля обязательна.</text>
+
+  <!-- ESP32 -->
+  <rect x="30" y="110" width="240" height="120" class="box"/>
+  <text x="46" y="140" class="t h">ESP32</text>
+  <text x="46" y="166" class="t l">GPIO17 → TXD</text>
+  <text x="46" y="188" class="t l">GPIO16 ← RXD</text>
+  <text x="46" y="210" class="t l">GPIO4 → SLP_N / EN (HIGH)</text>
+
+  <!-- Transceiver -->
+  <rect x="340" y="110" width="250" height="120" class="box"/>
+  <text x="356" y="140" class="t h">LIN-трансивер</text>
+  <text x="356" y="166" class="t l">TJA1027 · TJA1021+шифтер</text>
+  <text x="356" y="188" class="t l">MCP2004A breakout</text>
+  <text x="356" y="210" class="t s">логика 3.3 В / 5 В</text>
+
+  <!-- wiring ESP32 <-> transceiver -->
+  <path d="M270 160 H340" class="wire"/>
+  <polygon points="340,160 330,155 330,165" fill="#2563eb"/>
+  <text x="278" y="152" class="t s">TX</text>
+  <path d="M340 184 H272" class="wire"/>
+  <polygon points="272,184 282,179 282,189" fill="#2563eb"/>
+  <text x="286" y="178" class="t s">RX</text>
+  <path d="M270 206 H340" class="wire"/>
+  <polygon points="340,206 330,201 330,211" fill="#2563eb"/>
+  <text x="292" y="200" class="t s">EN</text>
+
+  <!-- PSU -->
+  <rect x="30" y="300" width="180" height="90" class="box"/>
+  <text x="46" y="330" class="t h">БП 12 В</text>
+  <text x="46" y="354" class="t l">ток с запасом</text>
+  <text x="46" y="374" class="t s">не USB-адаптер</text>
+
+  <!-- Headlight -->
+  <rect x="660" y="110" width="290" height="280" class="box"/>
+  <text x="676" y="140" class="t h">Фара Model 3 (2022)</text>
+  <text x="676" y="170" class="t l">pin 1 · +12 В</text>
+  <text x="676" y="194" class="t l">pin 2 · LIN</text>
+  <text x="676" y="218" class="t l">pin 3 · GND</text>
+  <text x="676" y="252" class="t s">по одному проводу LIN идут:</text>
+  <text x="676" y="272" class="t s">ближний · дальний · DRL ·</text>
+  <text x="676" y="290" class="t s">габарит · поворотник · корректор</text>
+  <text x="676" y="326" class="t s" font-weight="bold">failsafe: питание есть, LIN нет →</text>
+  <text x="676" y="344" class="t s" font-weight="bold">ближний свет включается сам</text>
+  <text x="676" y="372" class="t s">19200 бод · 3 провода</text>
+
+  <!-- LIN wire transceiver -> headlight -->
+  <path d="M590 194 H660" class="wire"/>
+  <polygon points="660,194 650,189 650,199" fill="#2563eb"/>
+  <text x="596" y="186" class="t s">LIN</text>
+
+  <!-- +12V and GND -->
+  <path d="M210 330 H620 V170 H660" class="pwr"/>
+  <polygon points="660,170 650,165 650,175" fill="#dc2626"/>
+  <text x="300" y="322" class="t s" fill="#dc2626">+12 В → фара pin 1 (и питание трансивера)</text>
+
+  <path d="M150 390 H520 V470 H700 V390" class="gnd"/>
+  <text x="200" y="490" class="t s">общий GND: БП, ESP32, трансивер, фара</text>
+
+  <text x="30" y="560" class="t s">ID по умолчанию 0x24 · len 7 или 8 · checksum enhanced (LIN 2.x) · ID кадра команд с S/X подтверждается сканированием</text>
+</svg>

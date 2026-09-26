@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="770" viewBox="0 0 1020 770">
+  <style>
+    .t { font-family: "DejaVu Sans", Arial, sans-serif; fill: #14181f; }
+    .h { font-size: 19px; font-weight: bold; }
+    .l { font-size: 14px; }
+    .s { font-size: 12.5px; fill: #4b5563; }
+    .g { font-size: 13px; fill: #047857; font-weight: bold; }
+    .box { fill: #ffffff; stroke: #2f3b4a; stroke-width: 2; rx: 9; }
+    .blk { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2; rx: 9; }
+    .p12 { stroke: #dc2626; stroke-width: 3; }
+    .bus { stroke: #1d4ed8; stroke-width: 3; }
+    .gnd { stroke: #111827; stroke-width: 3; }
+  </style>
+  <rect width="1020" height="770" fill="#f6f7f9"/>
+  <text x="22" y="32" class="t h">ESP32 → LIN фары без трансивера (дискретная обвязка)</text>
+  <text x="22" y="52" class="t s">ESP32 = логика 3.3 В, шина = 12 В. Транзистор только тянет линию к земле (open-collector), подтяжку даёт мастер.</text>
+
+  <!-- rails -->
+  <line x1="24" y1="88" x2="996" y2="88" class="p12"/>
+  <text x="30" y="80" class="t l" fill="#dc2626">+12 В (13.5–14.4 В), предохранитель 2 А</text>
+  <line x1="180" y1="370" x2="996" y2="370" class="bus"/>
+  <text x="30" y="376" class="t l" fill="#1d4ed8">шина LIN</text>
+  <line x1="24" y1="630" x2="996" y2="630" class="gnd"/>
+  <text x="30" y="650" class="t l">общий GND: БП, ESP32, обвязка, фара</text>
+
+  <!-- ESP32 -->
+  <rect x="30" y="140" width="200" height="180" class="box"/>
+  <text x="44" y="168" class="t h">ESP32</text>
+  <text x="44" y="196" class="g">GPIO17 — TX</text>
+  <text x="44" y="220" class="g">GPIO16 — RX</text>
+  <text x="44" y="246" class="t l">3V3 / GND</text>
+  <text x="44" y="274" class="t s">GPIO4 (EN) не нужен,</text>
+  <text x="44" y="292" class="t s">оставь свободным</text>
+
+  <!-- pull-up -->
+  <rect x="300" y="150" width="190" height="90" class="blk"/>
+  <text x="314" y="178" class="t l"><tspan font-weight="bold">Подтяжка</tspan></text>
+  <text x="314" y="202" class="t l">R = 1 к, 0.5 Вт</text>
+  <text x="314" y="224" class="t s">соединяет +12 В и LIN</text>
+  <line x1="395" y1="88" x2="395" y2="150" class="p12"/>
+  <line x1="395" y1="240" x2="395" y2="370" class="bus"/>
+
+  <!-- RX sense -->
+  <rect x="530" y="130" width="300" height="200" class="blk"/>
+  <text x="544" y="158" class="t l"><tspan font-weight="bold">Приёмник RX</tspan> — оптопара PC817</text>
+  <text x="544" y="184" class="t l">светодиод: анод ← 2.2 к ← +12 В</text>
+  <text x="544" y="206" class="t l">катод → LIN</text>
+  <text x="544" y="232" class="t l">транзистор: коллектор → GPIO16</text>
+  <text x="544" y="254" class="t l">+ 10 к с GPIO16 на 3V3</text>
+  <text x="544" y="276" class="t l">эмиттер → GND</text>
+  <text x="544" y="304" class="t s">рецессив → RX = 3.3 В; доминанта → RX = 0</text>
+  <line x1="700" y1="88" x2="700" y2="130" class="p12"/>
+  <line x1="620" y1="330" x2="620" y2="370" class="bus"/>
+  <text x="842" y="166" class="g">→ GPIO16</text>
+
+  <!-- TX driver -->
+  <rect x="530" y="430" width="300" height="165" class="blk"/>
+  <text x="544" y="458" class="t l"><tspan font-weight="bold">Драйвер TX</tspan> — NPN BC547 / 2N7000</text>
+  <text x="544" y="484" class="t l">база ← 1 к ← GPIO17</text>
+  <text x="544" y="506" class="t l">100 к с базы на GND</text>
+  <text x="544" y="528" class="t l">коллектор → LIN</text>
+  <text x="544" y="550" class="t l">эмиттер → GND</text>
+  <text x="544" y="576" class="t s">только тянем вниз, вверх не толкаем</text>
+  <line x1="700" y1="370" x2="700" y2="430" class="bus"/>
+  <line x1="700" y1="595" x2="700" y2="630" class="gnd"/>
+  <text x="545" y="416" class="g">← GPIO17</text>
+
+  <!-- headlight -->
+  <rect x="856" y="430" width="140" height="165" class="box"/>
+  <text x="870" y="458" class="t l"><tspan font-weight="bold">Фара</tspan></text>
+  <text x="870" y="484" class="t l">pin 1 — +12 В</text>
+  <text x="870" y="506" class="t l">pin 2 — LIN</text>
+  <text x="870" y="528" class="t l">pin 3 — GND</text>
+  <text x="870" y="556" class="t s">ECU</text>
+  <text x="870" y="574" class="t s">P1532925-02-C</text>
+  <line x1="926" y1="88" x2="926" y2="430" class="p12"/>
+  <line x1="890" y1="370" x2="890" y2="430" class="bus"/>
+  <line x1="926" y1="595" x2="926" y2="630" class="gnd"/>
+
+  <!-- warning -->
+  <rect x="30" y="656" width="966" height="48" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5" rx="6"/>
+  <text x="42" y="678" class="t" font-size="13" font-weight="bold" fill="#b91c1c">Не ставь просто делитель 12 к / 3.3 к!</text>
+  <text x="42" y="697" class="t s">С подтяжкой 1 к шина просядет до ~10.4 В, на пине RX останется ~2.2 В при пороге ESP32 ~2.48 В — приём станет неустойчивым.</text>
+</svg>

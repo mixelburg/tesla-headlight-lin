@@ -1,0 +1,18 @@
+# build artefacts
+build/
+.pio/
+.pioenvs/
+.piolibdeps/
+*.bin
+*.elf
+*.map
+*.hex
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# никогда не коммитить реальные секреты стенда
+secrets/
+*.local.h
