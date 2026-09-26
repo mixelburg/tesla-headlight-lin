@@ -16,3 +16,7 @@ build/
 # никогда не коммитить реальные секреты стенда
 secrets/
 *.local.h
+
+# python
+__pycache__/
+*.pyc
